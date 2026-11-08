@@ -1,0 +1,46 @@
+# LaunchPads config — reload with /launchpad reload (pads.yml is separate and is not touched by reload).
+#
+# debug: true logs every pad trigger and transit start/finish to the console.
+debug: false
+
+# Transit: the player travels along an arc from the source pad to the
+# destination pad. Duration scales with distance so short hops are quick
+# and long hops still feel smooth.
+
+# Horizontal speed in blocks per second. Duration = distance / speed,
+# clamped by min/max duration below.
+speed-blocks-per-second: 10.0
+# Shortest and longest a transit can take, in seconds.
+min-duration-seconds: 1.0
+max-duration-seconds: 5.0
+
+# Arc height: distance * arc-height-factor, clamped to [arc-height-min, arc-height-max].
+arc-height-factor: 0.3
+arc-height-min: 2.0
+arc-height-max: 15.0
+
+# Seconds after landing before the same player can trigger a pad again.
+# This plus "must step off the landing pad" stops two-way pads (A <-> B)
+# from bouncing the player straight back.
+cooldown-seconds: 1.0
+
+# Visuals / audio during transit. Set particles.enabled or sounds.enabled to false to silence.
+particles:
+  enabled: true
+  # Any Bukkit Particle name, e.g. CLOUD, END_ROD, FIREWORK, PORTAL, SOUL_FIRE_FLAME.
+  type: CLOUD
+  count: 4
+sounds:
+  enabled: true
+  # Any Bukkit Sound name. Invalid names are ignored (no sound, no error spam).
+  launch: ENTITY_FIREWORK_ROCKET_LAUNCH
+  land: ENTITY_FIREWORK_ROCKET_TWINKLE
+
+# The wand item given by /launchpad wand.
+wand-item: BLAZE_ROD
+
+# Freeze during transit: movement, interaction, breaking/placing, damage,
+# knockback, item drops/pickups and commands are all blocked while flying.
+# (Damage is also blocked by temporary invulnerability as a backstop.)
+freeze:
+  block-commands: true

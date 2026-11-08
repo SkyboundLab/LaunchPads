@@ -1,0 +1,21 @@
+name: LaunchPads
+version: 1.0.0
+main: dev.launchpads.LaunchPads
+api-version: '1.20'
+description: Linked launch pads with a smooth animated transit to the linked pad.
+author: LaunchPads
+
+commands:
+  launchpad:
+    description: Manage LaunchPads.
+    usage: /launchpad <wand|create|set|remove|link|unlink|list|info|reload|help>
+    aliases: [lp]
+    permission: launchpad.admin
+
+permissions:
+  launchpad.admin:
+    description: Allows configuring LaunchPads (commands and wand).
+    default: op
+  launchpad.use:
+    description: Allows using LaunchPads (stepping on a pad launches you).
+    default: true
