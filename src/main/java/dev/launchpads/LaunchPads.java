@@ -7,14 +7,10 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/**
- * LaunchPads 1.0.0 — Paper 1.20 and up.
- *
- * Step on a pad and you travel along a smooth arc to the pad it links to,
- * frozen for the whole transit. Admins set pads up with /launchpad (alias /lp)
- * and/or the wand (/lp wand). Links are one-way by default; link both
- * directions for a two-way pair, and unlink one side to kill the return.
- */
+// LaunchPads: step on a pad and you fly along an arc to the linked pad,
+// frozen for the whole transit. Admins set pads up with /launchpad (alias
+// /lp) or the wand. Links are one-way by default; link both directions for
+// a two-way pair.
 public class LaunchPads extends JavaPlugin {
 
     private PadManager pads;
@@ -28,7 +24,7 @@ public class LaunchPads extends JavaPlugin {
         try {
             wandMaterial = Material.valueOf(getConfig().getString("wand-item", "BLAZE_ROD"));
         } catch (IllegalArgumentException e) {
-            getLogger().warning("Unknown wand-item in config: " + getConfig().getString("wand-item") + " — using BLAZE_ROD.");
+            getLogger().warning("Unknown wand-item in config: " + getConfig().getString("wand-item") + ", using BLAZE_ROD.");
             wandMaterial = Material.BLAZE_ROD;
         }
         wandKey = new NamespacedKey(this, "wand");

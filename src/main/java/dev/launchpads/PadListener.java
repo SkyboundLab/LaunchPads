@@ -31,14 +31,10 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.inventory.ItemStack;
 
-/**
- * Pad triggering, the wand, and the transit freeze.
- *
- * Freeze: while a player is in transit, movement, teleports, interaction,
- * breaking/placing, damage, pickups, drops, inventory use, hotbar switching,
- * flight toggling, hunger loss and commands are all cancelled. Our own
- * per-tick teleports are exempt via TransitManager.isSelfTeleport.
- */
+// Pad triggering, the wand, and the transit freeze. While transiting,
+// movement, teleports, interaction, block break/place, damage, drops/pickups,
+// inventory, hotbar, flight, hunger and commands are all cancelled. Our own
+// per-tick teleports are exempt via TransitManager.isSelfTeleport.
 public class PadListener implements Listener {
 
     private final LaunchPads plugin;
@@ -50,10 +46,9 @@ public class PadListener implements Listener {
     }
 
     // ---- Pad triggering ----
-    // NOTE: a PlayerMoveEvent handler does NOT receive PlayerTeleportEvent
-    // (each event class has its own HandlerList), so teleports onto a pad
-    // need their own handler — the bot tests proved teleports never reached
-    // the move handler. Both funnel into tryTrigger.
+    // NOTE: PlayerMoveEvent does not receive teleports (each event class has
+    // its own HandlerList), so teleports onto a pad need their own handler.
+    // Both funnel into tryTrigger.
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
@@ -98,8 +93,8 @@ public class PadListener implements Listener {
             plugin.getTransit().clearLandedPad(player);
             return;
         }
-        // Must step off the pad just landed on before it can fire again —
-        // this is what stops two-way pads (A <-> B) bouncing you straight back.
+        // Must step off the pad just landed on before it can fire again;
+        // this stops two-way pads (A <-> B) bouncing you straight back.
         String landed = plugin.getTransit().getLandedPad(player);
         if (pad.getId().equalsIgnoreCase(landed)) {
             return;
@@ -241,7 +236,7 @@ public class PadListener implements Listener {
     public void onTeleportFrozen(PlayerTeleportEvent event) {
         PlayerTeleportEvent.TeleportCause cause = event.getCause();
         // Never block our own transit teleports, and never block Paper's
-        // UNKNOWN-cause snap-back that enforces a cancelled move — blocking
+        // UNKNOWN-cause snap-back that enforces a cancelled move. Blocking
         // either breaks the freeze (the player drifts off the arc).
         if (cause == PlayerTeleportEvent.TeleportCause.PLUGIN
                 || cause == PlayerTeleportEvent.TeleportCause.UNKNOWN) {

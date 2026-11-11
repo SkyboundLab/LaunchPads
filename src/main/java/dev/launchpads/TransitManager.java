@@ -15,16 +15,14 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
-/**
- * Runs the smooth transit: the player is teleported along an eased arc from
- * the source pad to the destination pad, one small step per tick, and is
- * frozen (see PadListener) for the whole flight.
- */
+// Runs transits: teleports the player along an eased arc from source pad to
+// destination pad, one step per tick. The player is frozen for the whole
+// flight (see PadListener).
 public class TransitManager {
 
     private final LaunchPads plugin;
     private final Map<UUID, Transit> active = new HashMap<>();
-    /** Players currently being teleported by us — their move/teleport events must not be cancelled. */
+    /** Players currently being teleported by us. Their move/teleport events must not be cancelled. */
     private final Set<UUID> selfTeleport = new HashSet<>();
     /** Pad a player just landed on: they must step off it before it can trigger again. */
     private final Map<UUID, String> landedPad = new HashMap<>();
@@ -55,7 +53,7 @@ public class TransitManager {
         try {
             particle = Particle.valueOf(plugin.getConfig().getString("particles.type", "CLOUD"));
         } catch (IllegalArgumentException e) {
-            plugin.getLogger().warning("Unknown particle in config: " + plugin.getConfig().getString("particles.type") + " — using CLOUD.");
+            plugin.getLogger().warning("Unknown particle in config: " + plugin.getConfig().getString("particles.type") + ", using CLOUD.");
             particle = Particle.CLOUD;
         }
         soundsEnabled = plugin.getConfig().getBoolean("sounds.enabled", true);
@@ -70,7 +68,7 @@ public class TransitManager {
         try {
             return Sound.valueOf(name);
         } catch (IllegalArgumentException e) {
-            plugin.getLogger().warning("Unknown sound in config: " + name + " — no sound will play for it.");
+            plugin.getLogger().warning("Unknown sound in config: " + name + ": no sound will play for it.");
             return null;
         }
     }
@@ -203,7 +201,7 @@ public class TransitManager {
         // Set the landing guard BEFORE the final teleport below: that
         // teleport fires a PlayerTeleportEvent, and without the guard it
         // would re-trigger the destination pad and bounce the player
-        // straight back (two-way ping-pong — the bot test caught this).
+        // straight back (two-way ping-pong).
         landedPad.put(player.getUniqueId(), transit.to.getId());
         long cooldownMs = (long) (plugin.getConfig().getDouble("cooldown-seconds", 1.0) * 1000.0);
         cooldownUntil.put(player.getUniqueId(), System.currentTimeMillis() + cooldownMs);
@@ -255,7 +253,7 @@ public class TransitManager {
         return a + (b - a) * t;
     }
 
-    /** Smoothstep easing: slow start, fast middle, slow stop — no jerky launch or landing. */
+    // Smootherstep easing: slow start, fast middle, slow stop.
     private static double smootherstep(double t) {
         return t * t * t * (t * (t * 6 - 15) + 10);
     }

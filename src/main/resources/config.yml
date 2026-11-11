@@ -1,4 +1,4 @@
-# LaunchPads config — reload with /launchpad reload (pads.yml is separate and is not touched by reload).
+# LaunchPads config. Reload with /launchpad reload (pads.yml is separate and not touched by reload).
 #
 # debug: true logs every pad trigger and transit start/finish to the console.
 debug: false

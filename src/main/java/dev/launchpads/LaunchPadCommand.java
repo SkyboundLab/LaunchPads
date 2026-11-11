@@ -12,21 +12,9 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-/**
- * /launchpad (alias /lp) — admin setup. All subcommands need launchpad.admin.
- *
- *   /lp wand                          give yourself the linking wand
- *   /lp create <id>                   create a pad on the block you stand on
- *   /lp set <id>                      move a pad to the block you stand on
- *   /lp remove <id>                   remove a pad (links to it are cleared)
- *   /lp link <from> <to> [two-way]    link from -> to (add "two-way" for a return link)
- *   /lp unlink <from> [to]            kill from's link (or just the from -> to side)
- *   /lp toggle <id>                   enable/disable a pad
- *   /lp tp <id>                       teleport to a pad
- *   /lp list                          list all pads and their links
- *   /lp info <id>                     details for one pad
- *   /lp reload                        reload config.yml and pads.yml
- */
+// /launchpad (alias /lp) admin setup. Subcommands: wand, create, set,
+// remove, link, unlink, toggle, tp, list, info, reload. All need
+// launchpad.admin.
 public class LaunchPadCommand implements CommandExecutor, TabCompleter {
 
     private final LaunchPads plugin;
@@ -256,7 +244,7 @@ public class LaunchPadCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage("§eNo LaunchPads yet. Create one with §f/lp create <id>§e.");
             return true;
         }
-        sender.sendMessage("§6— LaunchPads (" + plugin.getPads().all().size() + ") —");
+        sender.sendMessage("§6LaunchPads (" + plugin.getPads().all().size() + "):");
         for (Pad pad : plugin.getPads().all()) {
             String dest = pad.getDestination();
             String link;
@@ -284,12 +272,12 @@ public class LaunchPadCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage("§cNo pad called '" + args[1] + "'.");
             return true;
         }
-        sender.sendMessage("§6— Pad " + pad.getId() + " —");
+        sender.sendMessage("§6Pad " + pad.getId() + ":");
         sender.sendMessage("§7Location: §f" + pad.describe());
         sender.sendMessage("§7Enabled: §f" + (pad.isEnabled() ? "yes" : "no"));
         String dest = pad.getDestination();
         if (dest == null) {
-            sender.sendMessage("§7Links to: §f— (no link, stepping on it does nothing)");
+            sender.sendMessage("§7Links to: §fnone (stepping on it does nothing)");
         } else {
             Pad destPad = plugin.getPads().get(dest);
             boolean twoWay = destPad != null && plugin.getPads().isTwoWay(pad, destPad);
@@ -301,7 +289,7 @@ public class LaunchPadCommand implements CommandExecutor, TabCompleter {
                 inbound.add(other.getId());
             }
         }
-        sender.sendMessage("§7Linked from: §f" + (inbound.isEmpty() ? "—" : String.join(", ", inbound)));
+        sender.sendMessage("§7Linked from: §f" + (inbound.isEmpty() ? "none" : String.join(", ", inbound)));
         return true;
     }
 
@@ -314,18 +302,18 @@ public class LaunchPadCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendHelp(CommandSender sender) {
-        sender.sendMessage("§6— LaunchPads —");
-        sender.sendMessage("§f/lp wand §7— get the linking wand");
-        sender.sendMessage("§f/lp create <id> §7— create a pad on the block you stand on");
-        sender.sendMessage("§f/lp set <id> §7— move a pad to where you stand");
-        sender.sendMessage("§f/lp remove <id> §7— remove a pad");
-        sender.sendMessage("§f/lp link <from> <to> [two-way] §7— link pads (default one-way)");
-        sender.sendMessage("§f/lp unlink <from> [to] §7— kill a link (one side, or the whole link)");
-        sender.sendMessage("§f/lp toggle <id> §7— enable/disable a pad");
-        sender.sendMessage("§f/lp tp <id> §7— teleport to a pad");
-        sender.sendMessage("§f/lp list §7— list all pads");
-        sender.sendMessage("§f/lp info <id> §7— details for one pad");
-        sender.sendMessage("§f/lp reload §7— reload config + pads");
+        sender.sendMessage("§6LaunchPads commands:");
+        sender.sendMessage("§f/lp wand §7- get the linking wand");
+        sender.sendMessage("§f/lp create <id> §7- create a pad on the block you stand on");
+        sender.sendMessage("§f/lp set <id> §7- move a pad to where you stand");
+        sender.sendMessage("§f/lp remove <id> §7- remove a pad");
+        sender.sendMessage("§f/lp link <from> <to> [two-way] §7- link pads (default one-way)");
+        sender.sendMessage("§f/lp unlink <from> [to] §7- kill a link (one side, or the whole link)");
+        sender.sendMessage("§f/lp toggle <id> §7- enable/disable a pad");
+        sender.sendMessage("§f/lp tp <id> §7- teleport to a pad");
+        sender.sendMessage("§f/lp list §7- list all pads");
+        sender.sendMessage("§f/lp info <id> §7- details for one pad");
+        sender.sendMessage("§f/lp reload §7- reload config + pads");
         sender.sendMessage("§7Wand: left-click a pad to select it, right-click another pad to link to it, sneak + right-click to remove a pad.");
     }
 
