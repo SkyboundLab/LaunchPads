@@ -1,27 +1,41 @@
 # LaunchPads
 
-Linked launch pads for Paper 1.20 and newer. Step on a pad and you fly along an arc to the pad it links to, frozen for the trip. You land on the destination pad.
+Linked launch pads for Paper 1.20+. Step on a pad to launch through the air along an arc to its linked destination.
 
 ## Commands
 
-`/lp`, admin only:
+All commands require admin access. Use `/lp`.
 
-| Command | What it does |
+| Command | Description |
 |---|---|
-| `wand` | Give yourself the linking wand, a blaze rod |
-| `create <id>` | Make a pad on the block you stand on |
-| `set <id>` | Move a pad to where you stand |
-| `remove <id>` | Remove a pad and its links |
-| `link <from> <to> [two-way]` | Link two pads, one-way by default |
-| `unlink <from> [to]` | Remove one side of a link |
-| `toggle <id>` | Enable or disable a pad |
-| `tp <id>` | Teleport to a pad |
-| `list` | List every pad and its links |
-| `info <id>` | Show one pad in detail |
-| `reload` | Reload `config.yml` and `pads.yml` |
+| `wand` | Give yourself the linking wand (blaze rod). |
+| `create <id>` | Create a pad where you're standing. |
+| `set <id>` | Move a pad to your current position. |
+| `remove <id>` | Remove a pad and its links. |
+| `link <from> <to> [two-way]` | Link two pads. One-way by default. |
+| `unlink <from> [to]` | Remove a link. |
+| `toggle <id>` | Enable or disable a pad. |
+| `tp <id>` | Teleport to a pad. |
+| `list` | List all pads and their links. |
+| `info <id>` | Show pad details. |
+| `reload` | Reload `config.yml` and `pads.yml`. |
 
-`/lp link a b` links a to b only. Add `two-way` for the return link. With the wand, left-click to select a pad, right-click another pad to link to it, sneak right-click to remove it.
+## Linking pads
 
-You cannot move, interact, take damage or run commands during a flight. After landing you must step off before the pad fires again, so a two-way pair never bounces you back.
+Use `/lp link a b` to link pad A to pad B. Add `two-way` to create a return link.
 
-Riding a pad needs only `launchpad.use`, which everyone has. Settings are in `plugins/LaunchPads/config.yml`.
+You can also use the linking wand:
+- Left-click a pad to select it.
+- Right-click another pad to link them.
+- Sneak + right-click to remove a link.
+
+## Travel
+
+During flight, players are frozen and cannot move, interact, take damage, or use commands.
+
+After landing, players must step off the pad before it can launch them again, preventing unwanted bouncing between two-way links.
+
+## Permissions & Configuration
+
+- `launchpad.use` – Allows players to use launch pads. Everyone has this permission by default.
+- Settings are stored in `plugins/LaunchPads/config.yml`.
